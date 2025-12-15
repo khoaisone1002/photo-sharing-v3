@@ -1,47 +1,72 @@
-import './App.css';
+import "./App.css";
 
-import React from "react";
-import { Grid, Typography, Paper } from "@mui/material";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import React, { useState } from "react";
+import { Grid, Paper } from "@mui/material";
+import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-dom";
 
 import TopBar from "./components/TopBar";
 import UserDetail from "./components/UserDetail";
 import UserList from "./components/UserList";
 import UserPhotos from "./components/UserPhotos";
+import Login from "./components/Login";
 
 const App = (props) => {
+  // ✅ state login global
+  const [loggedInUser, setLoggedInUser] = useState(null);
+
   return (
-      <Router>
-        <div>
-          <Grid container spacing={2}>
-            <Grid item xs={12}>
-              <TopBar />
-            </Grid>
-            <div className="main-topbar-buffer" />
-            <Grid item sm={3}>
-              <Paper className="main-grid-item">
-                <UserList />
-              </Paper>
-            </Grid>
-            <Grid item sm={9} className="main-content">
-              <Paper className="main-grid-item">
-                <Routes>
-                  <Route
-                      path="/users/:userId"
-                      element = {<UserDetail />}
-                  />
-                  <Route
-                      path="/photos/:userId"
-                      element = {<UserPhotos />}
-                  />
-                  <Route path="/users" element={<UserList />} />
-                </Routes>
-              </Paper>
-            </Grid>
+    <Router>
+      <div>
+        <Grid container spacing={2}>
+          <Grid item xs={12}>
+            {/* ✅ truyền loggedInUser vào TopBar */}
+            <TopBar
+              loggedInUser={loggedInUser}
+              setLoggedInUser={setLoggedInUser}
+            />
           </Grid>
-        </div>
-      </Router>
+
+          <div className="main-topbar-buffer" />
+
+          {/* ✅ CHƯA LOGIN: chỉ hiện màn Login */}
+          {!loggedInUser ? (
+            <Grid item xs={12}>
+              <Login onLoginSuccess={setLoggedInUser} />
+            </Grid>
+          ) : (
+            // ✅ LOGIN RỒI: hiện app chính
+            <>
+              <Grid item sm={3}>
+                <Paper className="main-grid-item">
+                  <UserList loggedInUser={loggedInUser} />
+                </Paper>
+              </Grid>
+
+              <Grid item sm={9} className="main-content">
+                <Paper className="main-grid-item">
+                  <Routes>
+                    <Route
+                      path="/users/:userId"
+                      element={<UserDetail />}
+                    />
+                    <Route
+                      path="/photos/:userId"
+                      element={<UserPhotos loggedInUser={loggedInUser} />}
+                    />
+                    {/* fallback route */}
+                    <Route
+                      path="*"
+                      element={<Navigate to={`/users/${loggedInUser._id}`} />}
+                    />
+                  </Routes>
+                </Paper>
+              </Grid>
+            </>
+          )}
+        </Grid>
+      </div>
+    </Router>
   );
-}
+};
 
 export default App;

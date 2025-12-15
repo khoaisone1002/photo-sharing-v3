@@ -2,3 +2,37 @@
   height: 60;
   justify-content: "center";
 }
+
+.topbar-toolbar {
+  display: flex;
+  justify-content: space-between; /* chia đều 2 bên */
+}
+
+/* cụm bên phải: Hi ... + Logout */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* tách xa nhau cho dễ nhìn */
+}
+
+/* chữ Hi ... */
+.topbar-greeting {
+  font-weight: 500;
+}
+
+/* nút Logout rõ hơn */
+.topbar-logout-btn .topbar-add-btn {
+  text-transform: none !important; /* bỏ ALL CAPS */
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  padding: 4px 14px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  min-width: 90px;
+}
+
+/* hover cho nút */
+.topbar-logout-btn:hover .topbar-add-btn::hover {
+  border-color: white !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+

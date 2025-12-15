@@ -9,12 +9,21 @@ import {
 import { Link } from "react-router-dom";
 import fetchModel from "../../lib/fetchModelData";
 
-function UserList() {
+function UserList({ loggedInUser }) {
   const [users, setUsers] = React.useState([]);
 
   React.useEffect(() => {
+    // ✅ chưa login thì không fetch và không hiện list
+    if (!loggedInUser) {
+      setUsers([]);
+      return;
+    }
+
     fetchModel("/api/user/list").then((data) => setUsers(data));
-  }, []);
+  }, [loggedInUser]);
+
+  // ✅ chưa login -> không render gì
+  if (!loggedInUser) return null;
 
   return (
     <div>
